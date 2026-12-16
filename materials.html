@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Справочник материалов — МатКор</title>
+  <meta name="description" content="Выберите группу, чтобы открыть список. Наведите на материал, чтобы быстро увидеть его свойства.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="МатКор — на главную">
+        <img src="img/logo.svg" width="48" height="48" alt="">
+        <span class="brand__text"><span class="brand__name">МатКор</span><span class="brand__sub">Справочник материалов</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Главная</a></li>
+          <li><a class="nav__link is-active" href="materials.html" aria-current="page">Материалы</a></li>
+          <li><a class="nav__link" href="corrosion.html">Коррозия</a></li>
+          <li class="nav__item--menu">
+            <button class="nav__link nav__toggle" type="button" aria-haspopup="true" aria-expanded="false">Инструменты <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <ul class="submenu">
+              <li><a href="periodic.html">Таблица Менделеева</a></li>
+              <li><a href="calculator.html">Калькулятор коррозии</a></li>
+              <li><a href="selection.html">Подбор материала</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <form class="search search--header" action="search.html" method="get" role="search" data-suggest>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+        <input type="search" name="q" placeholder="Найти материал или элемент..." aria-label="Поиск по сайту" autocomplete="off">
+      </form>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <ol>
+          <li><a href="index.html">Главная</a></li>
+          <li aria-current="page">Материалы</li>
+        </ol>
+      </nav>
+      <h1 class="page__title">Справочник материалов</h1>
+      <p class="page__lead">Выберите группу, чтобы открыть список. Наведите на материал, чтобы быстро увидеть его свойства.</p>
+      <div class="groups">
+        <article class="group" data-kind="metals" data-reveal data-delay="0">
+          <span class="group__bg" aria-hidden="true"></span>
+          <span class="group__icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.6"/></svg></span>
+          <h2 class="group__title">Металлы</h2>
+          <p class="group__sub">Чистые химические элементы</p>
+          <p class="group__text">Химический состав и физические свойства чистых металлов, их прочность, плотность и коррозионная стойкость в разных средах.</p>
+          <div class="group__facts"><div class="fact"><b>15</b><span>материалов</span></div><div class="fact"><b>5</b><span>групп</span></div><div class="fact"><b>1,74–19,32</b><span>г/см³</span></div></div>
+          <p class="group__label">Например</p>
+          <div class="group__preview"><span class="pv"><b>Fe</b><small>Железо</small></span><span class="pv"><b>Al</b><small>Алюминий</small></span><span class="pv"><b>Cu</b><small>Медь</small></span><span class="pv"><b>Ti</b><small>Титан</small></span><span class="pv"><b>Zn</b><small>Цинк</small></span></div>
+          <div class="group__foot">
+            <button class="btn btn--primary" type="button" data-open="metals">Открыть список</button>
+            <button class="btn btn--secondary" type="button" data-open="metals" data-view="lattice">Кристаллические решётки</button>
+          </div>
+        </article>
+        <article class="group" data-kind="alloys" data-reveal data-delay="120">
+          <span class="group__bg" aria-hidden="true"></span>
+          <span class="group__icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L3 8l9 5 9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg></span>
+          <h2 class="group__title">Сплавы</h2>
+          <p class="group__sub">Стали, чугуны, бронзы, латуни</p>
+          <p class="group__text">Состав, марки и области применения промышленных сплавов, а также их поведение при нагреве, нагрузке и коррозии.</p>
+          <div class="group__facts"><div class="fact"><b>12</b><span>марок</span></div><div class="fact"><b>4</b><span>групп</span></div><div class="fact"><b>2,64–8,9</b><span>г/см³</span></div></div>
+          <p class="group__label">Например</p>
+          <div class="group__preview"><span class="pv"><b>Ст3</b><small>Сталь</small></span><span class="pv"><b>316L</b><small>Нержавейка</small></span><span class="pv"><b>Л63</b><small>Латунь</small></span><span class="pv"><b>Д16</b><small>Дюраль</small></span></div>
+          <div class="group__foot">
+            <button class="btn btn--primary" type="button" data-open="alloys">Открыть список</button>
+            <button class="btn btn--secondary" type="button" data-open="alloys" data-view="lattice">Кристаллические решётки</button>
+          </div>
+        </article>
+      </div>
+      <p class="disclaimer">Значения в справочнике округлены и носят справочный характер: для ответственных решений сверяйтесь со стандартами.</p>
+    </div>
+  </main>
+  <dialog class="modal" id="dlg" aria-labelledby="mtitle">
+    <div class="modal__panel">
+      <div class="modal__head">
+        <div><h2 class="modal__title" id="mtitle">Металлы</h2><p class="modal__sub" id="msub">Наведите на материал, чтобы увидеть описание и характеристики</p></div>
+        <button class="iconbtn" id="mclose" type="button" aria-label="Закрыть окно"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="toolbar">
+        <div class="seg" role="tablist" aria-label="Режим просмотра">
+          <button class="seg__btn is-active" type="button" role="tab" aria-selected="true" data-view="list">Список</button>
+          <button class="seg__btn" type="button" role="tab" aria-selected="false" data-view="lattice">Решётки</button>
+        </div>
+      </div>
+      <div id="mlist">
+        <div class="toolbar toolbar--sub">
+          <input type="search" id="msearch" placeholder="Найти металл..." aria-label="Поиск в списке" autocomplete="off">
+          <div class="chips" id="mchips"></div>
+        </div>
+        <div class="mgrid" id="mgrid"></div>
+        <div class="empty" id="mempty" hidden><strong>Ничего не найдено</strong><p>Попробуйте изменить запрос или сбросить фильтр.</p></div>
+      </div>
+      <div class="lgrid" id="mlattice" hidden></div>
+      <div class="modal__foot"><span id="mcount"></span><button class="btn btn--secondary btn--sm" id="mclose2" type="button">Закрыть</button></div>
+    </div>
+    <div class="pop" id="pop" hidden role="tooltip"></div>
+  </dialog>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <p class="footer__name">МатКор</p>
+        <p class="footer__contact">Контактная информация</p>
+        <ul class="social">
+          <li><a href="https://t.me/" aria-label="Telegram" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg></a></li>
+          <li><a href="https://vk.com/" aria-label="ВКонтакте" target="_blank" rel="noopener"><span class="social__vk">VK</span></a></li>
+          <li><a href="mailto:info@matkor.example" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></li>
+        </ul>
+      </div>
+      <nav class="footer__nav" aria-label="Дополнительные ссылки">
+        <a href="documents.html">Важные документы</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">О проекте</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/materials.js"></script>
+</body>
+</html>

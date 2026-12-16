@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Подбор материала — МатКор</title>
+  <meta name="description" content="Укажите условия эксплуатации, и мы подскажем, какие материалы подойдут, а какие лучше не использовать.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="МатКор — на главную">
+        <img src="img/logo.svg" width="48" height="48" alt="">
+        <span class="brand__text"><span class="brand__name">МатКор</span><span class="brand__sub">Справочник материалов</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Главная</a></li>
+          <li><a class="nav__link" href="materials.html">Материалы</a></li>
+          <li><a class="nav__link" href="corrosion.html">Коррозия</a></li>
+          <li class="nav__item--menu">
+            <button class="nav__link nav__toggle is-active" type="button" aria-haspopup="true" aria-expanded="false">Инструменты <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <ul class="submenu">
+              <li><a href="periodic.html">Таблица Менделеева</a></li>
+              <li><a href="calculator.html">Калькулятор коррозии</a></li>
+              <li><a href="selection.html">Подбор материала</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <form class="search search--header" action="search.html" method="get" role="search" data-suggest>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+        <input type="search" name="q" placeholder="Найти материал или элемент..." aria-label="Поиск по сайту" autocomplete="off">
+      </form>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <ol>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="index.html">Инструменты</a></li>
+          <li aria-current="page">Подбор материала</li>
+        </ol>
+      </nav>
+      <h1 class="page__title">Подбор материала</h1>
+      <p class="page__lead">Укажите условия эксплуатации, и мы подскажем, какие материалы подойдут, а какие лучше не использовать.</p>
+      <section class="panel" aria-labelledby="sel-t" data-reveal>
+        <h2 id="sel-t">Условия эксплуатации</h2>
+        <form id="sel-form" action="#" method="get" novalidate>
+          <div class="form-grid form-grid--4">
+            <div class="field"><label for="s-env">Среда</label><select id="s-env" name="s-env"><option value="" disabled selected>Выберите среду</option><option value="sea">Морская вода / раствор NaCl</option><option value="fresh">Пресная вода</option><option value="air">Атмосфера (городская)</option><option value="acid">Серная кислота (разбавленная)</option><option value="alkali">Раствор NaOH (щёлочь)</option></select><p class="field__error" id="err-env" role="alert"></p></div>
+            <div class="field"><label for="s-conc">Концентрация</label><div class="input-wrap"><input type="text" inputmode="decimal" id="s-conc" name="s-conc" placeholder="3" autocomplete="off"><span class="unit" id="s-conc-unit">%</span></div><p class="field__error" id="err-conc" role="alert"></p></div>
+            <div class="field"><label for="s-temp">Температура</label><div class="input-wrap"><input type="text" inputmode="decimal" id="s-temp" name="s-temp" placeholder="25" autocomplete="off"><span class="unit">°C</span></div><p class="field__error" id="err-temp" role="alert"></p></div>
+            <div class="field"><label for="s-load">Тип нагрузки</label><select id="s-load" name="s-load"><option value="" disabled selected>Выберите тип</option><option value="static">Статическая</option><option value="cyclic">Циклическая</option><option value="impact">Ударная</option></select><p class="field__error" id="err-load" role="alert"></p></div>
+          </div>
+          <div class="check-row"><label class="check"><input type="checkbox" id="extra-cb" data-toggle="#extra"><span>Дополнительные параметры</span></label><small>pH, скорость потока, давление и содержание кислорода</small></div>
+          <div class="extra" id="extra"><div class="extra__inner"><div class="extra__box">
+            <div class="form-grid form-grid--4">
+              <div class="field"><label for="s-ph">Кислотность, pH</label><div class="input-wrap"><input type="text" inputmode="decimal" id="s-ph" name="s-ph" placeholder="8,1" autocomplete="off"></div><p class="field__error" id="err-ph" role="alert"></p></div>
+              <div class="field"><label for="s-flow">Скорость потока</label><div class="input-wrap"><input type="text" inputmode="decimal" id="s-flow" name="s-flow" placeholder="1,0" autocomplete="off"><span class="unit">м/с</span></div><p class="field__error" id="err-flow" role="alert"></p></div>
+              <div class="field"><label for="s-press">Давление</label><div class="input-wrap"><input type="text" inputmode="decimal" id="s-press" name="s-press" placeholder="0,1" autocomplete="off"><span class="unit">МПа</span></div><p class="field__error" id="err-press" role="alert"></p></div>
+              <div class="field"><label for="s-o2">Кислород в среде</label><select id="s-o2" name="s-o2"><option value="" disabled selected>Выберите</option><option value="yes">Есть (аэрировано)</option><option value="no">Нет</option></select><p class="field__error" id="err-o2" role="alert"></p></div>
+            </div>
+            <p class="small" style="margin:0 0 18px">pH, скорость потока и кислород учитываются для воды;</p>
+          </div></div></div>
+          <div class="btn-row" style="margin-top:20px">
+            <button class="btn btn--primary btn--lg" type="submit">Подобрать материалы</button>
+            <button class="btn--text" type="reset">Сбросить</button>
+          </div>
+        </form>
+      </section>
+      <div class="res-head" id="res-head"></div>
+      <div class="res3" id="results" aria-live="polite"></div>
+      <p class="disclaimer">Подбор учитывает только коррозионную стойкость (не прочность, цену и технологичность). Скорости коррозии ориентировочные: рекомендуется — до 0,05 мм/год, ограниченно — до 0,1 мм/год, не рекомендуется — выше. Для ответственных решений используйте данные испытаний и стандарты.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <p class="footer__name">МатКор</p>
+        <p class="footer__contact">Контактная информация</p>
+        <ul class="social">
+          <li><a href="https://t.me/" aria-label="Telegram" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg></a></li>
+          <li><a href="https://vk.com/" aria-label="ВКонтакте" target="_blank" rel="noopener"><span class="social__vk">VK</span></a></li>
+          <li><a href="mailto:info@matkor.example" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></li>
+        </ul>
+      </div>
+      <nav class="footer__nav" aria-label="Дополнительные ссылки">
+        <a href="documents.html">Важные документы</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">О проекте</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/rates.js"></script>
+  <script src="js/selection.js"></script>
+</body>
+</html>
